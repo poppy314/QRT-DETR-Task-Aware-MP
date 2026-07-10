@@ -46,10 +46,10 @@ python main.py --test-only --amp -r pre_model/rtdetr_r18vd_dec3_6x_coco_from_pad
 
 ```text
 experiments/
-鈹溾攢鈹€ exp01_baseline
-鈹溾攢鈹€ exp02_sensitivity
-鈹溾攢鈹€ exp03_mixed_precision
-鈹斺攢鈹€ exp04_long_tail
+|-- exp01_baseline
+|-- exp02_sensitivity
+|-- exp03_mixed_precision
+`-- exp04_long_tail
 ```
 
 Only modify this directory for research development:
