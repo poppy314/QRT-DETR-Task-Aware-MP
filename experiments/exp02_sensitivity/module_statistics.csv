@@ -1,0 +1,7 @@
+module_group,layer_count,mean_sensitivity,max_sensitivity
+backbone,22,0.29862045,0.41603511
+encoder,45,0.36270413,0.50840572
+decoder,24,0.63357100,1.13929736
+bbox_head,12,0.80092912,1.55449119
+score_head,1,0.06324228,0.06324228
+other,0,0.00000000,0.00000000

@@ -1,0 +1,37 @@
+# Exp02 Sensitivity Analysis Commands
+
+Generate matched layers:
+
+```bash
+conda run -n rtdetr python sensitivity/layer_matcher.py
+```
+
+Validate hook capture:
+
+```bash
+conda run -n rtdetr python sensitivity/test_hook.py
+```
+
+Diagnose missing hook layers:
+
+```bash
+conda run -n rtdetr python sensitivity/debug_hook_missing.py
+```
+
+Run quick sensitivity analysis:
+
+```bash
+conda run -n rtdetr python sensitivity/run_sensitivity.py
+```
+
+Run calib32 sensitivity analysis:
+
+```bash
+conda run -n rtdetr python sensitivity/run_sensitivity.py --split calib --num-batches 32 --output experiments/exp02_sensitivity/layer_rank_calib32.csv
+```
+
+Aggregate module statistics:
+
+```bash
+python sensitivity/analyze_modules.py
+```

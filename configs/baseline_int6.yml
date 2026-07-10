@@ -127,16 +127,16 @@ output_dir: ./output/rtdetr_r18vd_6x_coco
 
 dataloader:
 #  base:
-#    img_folder: ../../data/coco/images/val2017/
-#    ann_file: ../../data/coco/annotations/instances_val2017.json
+#    img_folder: ../../datasets/coco/images/val2017/
+#    ann_file: ../../datasets/coco/annotations/instances_val2017.json
 #    return_masks: None
 #    remap_mscoco_category: True
   train_dataloader:
     type: DataLoader
     dataset:
       # type: CocoDetection
-      img_folder: ../data/coco/images/train2017/
-      ann_file: ../data/coco/annotations/instances_train2017.json
+      img_folder: ../datasets/coco/images/train2017/
+      ann_file: ../datasets/coco/annotations/instances_train2017.json
       transforms:
         ops:
        # type: Compose
@@ -163,8 +163,8 @@ dataloader:
     # type: DataLoader
     dataset:
       # type: CocoDetection
-      img_folder: ../data/coco/images/calib32/
-      ann_file: ../data/coco/annotations/instances_calib32.json
+      img_folder: ../datasets/coco/images/calib32/
+      ann_file: ../datasets/coco/annotations/instances_calib32.json
       transforms:
         ops:
           - { type: Resize, size: [ 640, 640 ] }
@@ -181,8 +181,8 @@ dataloader:
     # type: DataLoader
     dataset:
       # type: CocoDetection
-      img_folder: ../data/coco/images/val2017/
-      ann_file: ../data/coco/annotations/instances_val2017.json
+      img_folder: ../datasets/coco/images/val2017/
+      ann_file: ../datasets/coco/annotations/instances_val2017.json
       transforms:
         ops:
         - { type: Resize, size: [ 640, 640 ] }
