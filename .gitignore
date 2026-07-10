@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Datasets and generated outputs
+data/
+datasets/
+coco/
+output/
+outputs/
+runs/
+work_dirs/
+results/
+
+# Model artifacts
+*.pth
+*.pt
+*.onnx
+*.engine
+*.bin
+*.ckpt
+
+# Logs and caches
+*.log
+events.out.tfevents*
+wandb/
+tensorboard/
+
+# Local editor/system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
