@@ -1,0 +1,6 @@
+method,allocation,average_bit,int8_layers,int6_layers,int4_layers,ap,ap50,ap75,ap_drop_vs_int6,notes
+INT6 + Reconstruction,uniform_int6,6.0000,0,106,0,0.429043,0.604745,0.464640,0.000000,Full INT6 reconstruction baseline
+Mixed v1 + Reconstruction,bit_allocation_v1,5.1538,10,42,54,0.357508,0.498914,0.389975,-0.071535,Global rank allocation with many INT4 layers
+Mixed v2 + Reconstruction,bit_allocation_v2,5.3269,10,49,45,0.362590,0.504918,0.395933,-0.066453,Module-protected decoder/bbox_head/score_head
+Mixed v3_70 + Reconstruction,bit_allocation_v3_70,5.5962,10,63,31,0.373573,0.519602,0.407176,-0.055470,Bottom 30 percent INT4 ablation
+Mixed v4_85 + Reconstruction,bit_allocation_v4_85,5.9038,10,81,15,0.400834,0.559047,0.436088,-0.028209,Bottom 15 percent INT4 ablation

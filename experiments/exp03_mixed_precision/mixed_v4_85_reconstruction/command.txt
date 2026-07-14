@@ -1,0 +1,1 @@
+conda run -n rtdetr python mixed_precision/run_mixed_precision_v4_reconstruction.py

@@ -1,0 +1,49 @@
+Mixed Precision v1 Allocation Analysis
+
+Source allocation:
+experiments/exp03_mixed_precision/bit_allocation_v1.json
+
+Source layer rank:
+experiments/exp02_sensitivity/layer_rank_calib32.csv
+
+Module allocation summary:
+
+backbone:
+ INT8: 0
+ INT6: 1
+ INT4: 21
+
+encoder:
+ INT8: 0
+ INT6: 21
+ INT4: 24
+
+decoder:
+ INT8: 6
+ INT6: 13
+ INT4: 8
+
+bbox_head:
+ INT8: 4
+ INT6: 5
+ INT4: 0
+
+score_head:
+ INT8: 0
+ INT6: 0
+ INT4: 1
+
+INT4 layers in high sensitivity modules:
+layer_name,rank,sensitivity_score,bit
+decoder.input_proj.0.conv,67,0.34014498,4
+decoder.decoder.layers.2.cross_attn.value_proj,75,0.31368443,4
+decoder.enc_output.0,77,0.31195644,4
+decoder.decoder.layers.1.cross_attn.value_proj,80,0.30242089,4
+decoder.decoder.layers.0.cross_attn.value_proj,81,0.29938591,4
+decoder.input_proj.2.conv,82,0.29814468,4
+decoder.enc_bbox_head.layers.0,100,0.21000587,4
+decoder.enc_bbox_head.layers.1,103,0.14332658,4
+decoder.enc_score_head,104,0.06324228,4
+
+WARNING:
+high sensitivity module contains INT4 layers

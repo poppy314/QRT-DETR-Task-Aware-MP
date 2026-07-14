@@ -1,0 +1,14 @@
+{
+  "AP": 0.4148962686605678,
+  "AP50": 0.5757373126189781,
+  "AP75": 0.4491073359898559,
+  "Average Bit": 5.932124675315959,
+  "baseline_AP": 0.344633,
+  "baseline_average_bit": 6.0,
+  "AP_drop": -0.07026326866056776,
+  "bit_reduction": 0.06787532468404134,
+  "module_strategy_B_AP": 0.29632750453322176,
+  "module_strategy_B_average_bit": 5.647758505547315,
+  "AP_improvement_over_module_strategy_B": 0.11856876412734602,
+  "runtime_seconds": 439.9235122203827
+}

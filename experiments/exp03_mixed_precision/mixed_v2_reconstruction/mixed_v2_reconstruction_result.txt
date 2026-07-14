@@ -1,0 +1,27 @@
+Model:
+Mixed Precision v2 + Reconstruction
+
+Allocation:
+INT8=10
+INT6=51
+INT4=45
+
+Average Bit:
+5.3269
+
+Reconstruction:
+Stage One: act_quant=False, weight_quant=True
+Stage Two: act_quant=True, weight_quant=True
+iters=20000
+
+AP:
+0.362590
+
+AP50:
+0.504918
+
+AP75:
+0.395933
+
+Runtime:
+total_seconds: 8039.91

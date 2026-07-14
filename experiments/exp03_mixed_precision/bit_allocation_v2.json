@@ -1,0 +1,543 @@
+{
+  "strategy": "module_protected_sensitivity_v2",
+  "source": "experiments/exp02_sensitivity/layer_rank_calib32.csv",
+  "total_layers": 104,
+  "average_bit": 5.326923076923077,
+  "rules": {
+    "top10_sensitivity_layers": 8,
+    "rank_11_to_50": 6,
+    "rank_51_plus_default": 4,
+    "protected_modules_min_bit": {
+      "decoder": 6,
+      "bbox_head": 6,
+      "score_head": 6
+    },
+    "int4_allowed_modules": [
+      "backbone",
+      "encoder"
+    ],
+    "other_default": 6
+  },
+  "layers": {
+    "decoder.dec_bbox_head.0.layers.2": {
+      "bit": 8,
+      "rank": 1,
+      "sensitivity_score": 1.55449119
+    },
+    "decoder.dec_bbox_head.1.layers.2": {
+      "bit": 8,
+      "rank": 2,
+      "sensitivity_score": 1.44562707
+    },
+    "decoder.dec_bbox_head.2.layers.2": {
+      "bit": 8,
+      "rank": 3,
+      "sensitivity_score": 1.39791418
+    },
+    "decoder.decoder.layers.1.cross_attn.output_proj": {
+      "bit": 8,
+      "rank": 4,
+      "sensitivity_score": 1.13929736
+    },
+    "decoder.decoder.layers.0.cross_attn.output_proj": {
+      "bit": 8,
+      "rank": 5,
+      "sensitivity_score": 1.12722557
+    },
+    "decoder.decoder.layers.2.cross_attn.output_proj": {
+      "bit": 8,
+      "rank": 6,
+      "sensitivity_score": 1.04686622
+    },
+    "decoder.dec_bbox_head.1.layers.0": {
+      "bit": 8,
+      "rank": 7,
+      "sensitivity_score": 0.93020785
+    },
+    "decoder.decoder.layers.2.cross_attn.attention_weights": {
+      "bit": 8,
+      "rank": 8,
+      "sensitivity_score": 0.90530699
+    },
+    "decoder.decoder.layers.0.linear2": {
+      "bit": 8,
+      "rank": 9,
+      "sensitivity_score": 0.87599875
+    },
+    "decoder.decoder.layers.1.cross_attn.attention_weights": {
+      "bit": 8,
+      "rank": 10,
+      "sensitivity_score": 0.86114613
+    },
+    "decoder.decoder.layers.0.cross_attn.attention_weights": {
+      "bit": 6,
+      "rank": 11,
+      "sensitivity_score": 0.85972501
+    },
+    "decoder.dec_bbox_head.2.layers.0": {
+      "bit": 6,
+      "rank": 12,
+      "sensitivity_score": 0.85769436
+    },
+    "decoder.dec_bbox_head.0.layers.0": {
+      "bit": 6,
+      "rank": 13,
+      "sensitivity_score": 0.83908162
+    },
+    "decoder.decoder.layers.1.linear2": {
+      "bit": 6,
+      "rank": 14,
+      "sensitivity_score": 0.78362846
+    },
+    "decoder.query_pos_head.layers.1": {
+      "bit": 6,
+      "rank": 15,
+      "sensitivity_score": 0.71572421
+    },
+    "decoder.dec_bbox_head.0.layers.1": {
+      "bit": 6,
+      "rank": 16,
+      "sensitivity_score": 0.67957102
+    },
+    "decoder.decoder.layers.0.linear1": {
+      "bit": 6,
+      "rank": 17,
+      "sensitivity_score": 0.66601853
+    },
+    "decoder.decoder.layers.2.linear1": {
+      "bit": 6,
+      "rank": 18,
+      "sensitivity_score": 0.6651147
+    },
+    "decoder.decoder.layers.1.linear1": {
+      "bit": 6,
+      "rank": 19,
+      "sensitivity_score": 0.66340471
+    },
+    "decoder.decoder.layers.2.linear2": {
+      "bit": 6,
+      "rank": 20,
+      "sensitivity_score": 0.6531869
+    },
+    "decoder.dec_bbox_head.1.layers.1": {
+      "bit": 6,
+      "rank": 21,
+      "sensitivity_score": 0.62212507
+    },
+    "decoder.query_pos_head.layers.0": {
+      "bit": 6,
+      "rank": 22,
+      "sensitivity_score": 0.60708371
+    },
+    "encoder.input_proj.2.0": {
+      "bit": 6,
+      "rank": 23,
+      "sensitivity_score": 0.50840572
+    },
+    "decoder.dec_bbox_head.2.layers.1": {
+      "bit": 6,
+      "rank": 24,
+      "sensitivity_score": 0.49944395
+    },
+    "encoder.input_proj.1.0": {
+      "bit": 6,
+      "rank": 25,
+      "sensitivity_score": 0.47255796
+    },
+    "decoder.decoder.layers.1.cross_attn.sampling_offsets": {
+      "bit": 6,
+      "rank": 26,
+      "sensitivity_score": 0.46773178
+    },
+    "decoder.decoder.layers.2.cross_attn.sampling_offsets": {
+      "bit": 6,
+      "rank": 27,
+      "sensitivity_score": 0.45869404
+    },
+    "decoder.decoder.layers.0.cross_attn.sampling_offsets": {
+      "bit": 6,
+      "rank": 28,
+      "sensitivity_score": 0.43411432
+    },
+    "decoder.enc_bbox_head.layers.2": {
+      "bit": 6,
+      "rank": 29,
+      "sensitivity_score": 0.43166064
+    },
+    "encoder.pan_blocks.0.bottlenecks.2.conv2.conv": {
+      "bit": 6,
+      "rank": 30,
+      "sensitivity_score": 0.4266374
+    },
+    "backbone.res_layers.3.blocks.1.branch2b.conv": {
+      "bit": 6,
+      "rank": 31,
+      "sensitivity_score": 0.41603511
+    },
+    "encoder.fpn_blocks.0.bottlenecks.1.conv2.conv": {
+      "bit": 6,
+      "rank": 32,
+      "sensitivity_score": 0.41224724
+    },
+    "decoder.input_proj.1.conv": {
+      "bit": 6,
+      "rank": 33,
+      "sensitivity_score": 0.40969938
+    },
+    "encoder.fpn_blocks.0.bottlenecks.0.conv2.conv": {
+      "bit": 6,
+      "rank": 34,
+      "sensitivity_score": 0.40878831
+    },
+    "encoder.lateral_convs.1.conv": {
+      "bit": 6,
+      "rank": 35,
+      "sensitivity_score": 0.40427587
+    },
+    "encoder.pan_blocks.0.bottlenecks.1.conv2.conv": {
+      "bit": 6,
+      "rank": 36,
+      "sensitivity_score": 0.40240959
+    },
+    "encoder.fpn_blocks.0.bottlenecks.2.conv2.conv": {
+      "bit": 6,
+      "rank": 37,
+      "sensitivity_score": 0.40077803
+    },
+    "encoder.fpn_blocks.1.bottlenecks.2.conv1.conv": {
+      "bit": 6,
+      "rank": 38,
+      "sensitivity_score": 0.39767169
+    },
+    "encoder.input_proj.0.0": {
+      "bit": 6,
+      "rank": 39,
+      "sensitivity_score": 0.39673262
+    },
+    "encoder.fpn_blocks.0.conv2.conv": {
+      "bit": 6,
+      "rank": 40,
+      "sensitivity_score": 0.3954544
+    },
+    "encoder.fpn_blocks.0.conv3.conv": {
+      "bit": 6,
+      "rank": 41,
+      "sensitivity_score": 0.39163708
+    },
+    "encoder.fpn_blocks.1.conv3.conv": {
+      "bit": 6,
+      "rank": 42,
+      "sensitivity_score": 0.38818095
+    },
+    "encoder.pan_blocks.0.conv2.conv": {
+      "bit": 6,
+      "rank": 43,
+      "sensitivity_score": 0.38803732
+    },
+    "encoder.fpn_blocks.1.bottlenecks.1.conv1.conv": {
+      "bit": 6,
+      "rank": 44,
+      "sensitivity_score": 0.38791982
+    },
+    "encoder.fpn_blocks.0.bottlenecks.1.conv1.conv": {
+      "bit": 6,
+      "rank": 45,
+      "sensitivity_score": 0.38498074
+    },
+    "encoder.fpn_blocks.1.bottlenecks.1.conv2.conv": {
+      "bit": 6,
+      "rank": 46,
+      "sensitivity_score": 0.38394975
+    },
+    "encoder.fpn_blocks.0.conv1.conv": {
+      "bit": 6,
+      "rank": 47,
+      "sensitivity_score": 0.37825237
+    },
+    "encoder.fpn_blocks.1.bottlenecks.2.conv2.conv": {
+      "bit": 6,
+      "rank": 48,
+      "sensitivity_score": 0.37715321
+    },
+    "encoder.fpn_blocks.1.bottlenecks.0.conv1.conv": {
+      "bit": 6,
+      "rank": 49,
+      "sensitivity_score": 0.37714211
+    },
+    "encoder.fpn_blocks.0.bottlenecks.2.conv1.conv": {
+      "bit": 6,
+      "rank": 50,
+      "sensitivity_score": 0.3750277
+    },
+    "encoder.fpn_blocks.1.bottlenecks.0.conv2.conv": {
+      "bit": 4,
+      "rank": 51,
+      "sensitivity_score": 0.37493201
+    },
+    "encoder.pan_blocks.0.bottlenecks.1.conv1.conv": {
+      "bit": 4,
+      "rank": 52,
+      "sensitivity_score": 0.37473744
+    },
+    "encoder.fpn_blocks.1.conv2.conv": {
+      "bit": 4,
+      "rank": 53,
+      "sensitivity_score": 0.37422478
+    },
+    "encoder.fpn_blocks.0.bottlenecks.0.conv1.conv": {
+      "bit": 4,
+      "rank": 54,
+      "sensitivity_score": 0.37128809
+    },
+    "encoder.pan_blocks.0.bottlenecks.0.conv1.conv": {
+      "bit": 4,
+      "rank": 55,
+      "sensitivity_score": 0.37094814
+    },
+    "encoder.pan_blocks.0.conv3.conv": {
+      "bit": 4,
+      "rank": 56,
+      "sensitivity_score": 0.36965968
+    },
+    "encoder.lateral_convs.0.conv": {
+      "bit": 4,
+      "rank": 57,
+      "sensitivity_score": 0.36717462
+    },
+    "encoder.downsample_convs.0.conv": {
+      "bit": 4,
+      "rank": 58,
+      "sensitivity_score": 0.36613101
+    },
+    "encoder.pan_blocks.0.bottlenecks.2.conv1.conv": {
+      "bit": 4,
+      "rank": 59,
+      "sensitivity_score": 0.36359279
+    },
+    "encoder.fpn_blocks.1.conv1.conv": {
+      "bit": 4,
+      "rank": 60,
+      "sensitivity_score": 0.36272613
+    },
+    "encoder.pan_blocks.0.conv1.conv": {
+      "bit": 4,
+      "rank": 61,
+      "sensitivity_score": 0.35968768
+    },
+    "backbone.res_layers.2.blocks.0.short.conv.conv": {
+      "bit": 4,
+      "rank": 62,
+      "sensitivity_score": 0.35409835
+    },
+    "encoder.pan_blocks.0.bottlenecks.0.conv2.conv": {
+      "bit": 4,
+      "rank": 63,
+      "sensitivity_score": 0.35256051
+    },
+    "backbone.res_layers.3.blocks.0.branch2b.conv": {
+      "bit": 4,
+      "rank": 64,
+      "sensitivity_score": 0.349926
+    },
+    "backbone.res_layers.2.blocks.0.branch2b.conv": {
+      "bit": 4,
+      "rank": 65,
+      "sensitivity_score": 0.34563745
+    },
+    "encoder.encoder.0.layers.0.linear2": {
+      "bit": 4,
+      "rank": 66,
+      "sensitivity_score": 0.34457969
+    },
+    "decoder.input_proj.0.conv": {
+      "bit": 6,
+      "rank": 67,
+      "sensitivity_score": 0.34014498
+    },
+    "backbone.res_layers.3.blocks.0.short.conv.conv": {
+      "bit": 4,
+      "rank": 68,
+      "sensitivity_score": 0.33947444
+    },
+    "encoder.pan_blocks.1.conv3.conv": {
+      "bit": 4,
+      "rank": 69,
+      "sensitivity_score": 0.33521164
+    },
+    "backbone.res_layers.1.blocks.0.short.conv.conv": {
+      "bit": 4,
+      "rank": 70,
+      "sensitivity_score": 0.33414236
+    },
+    "encoder.pan_blocks.1.conv2.conv": {
+      "bit": 4,
+      "rank": 71,
+      "sensitivity_score": 0.33395759
+    },
+    "backbone.res_layers.1.blocks.0.branch2b.conv": {
+      "bit": 4,
+      "rank": 72,
+      "sensitivity_score": 0.32539318
+    },
+    "backbone.res_layers.2.blocks.1.branch2b.conv": {
+      "bit": 4,
+      "rank": 73,
+      "sensitivity_score": 0.32460432
+    },
+    "backbone.res_layers.1.blocks.1.branch2b.conv": {
+      "bit": 4,
+      "rank": 74,
+      "sensitivity_score": 0.31658089
+    },
+    "decoder.decoder.layers.2.cross_attn.value_proj": {
+      "bit": 6,
+      "rank": 75,
+      "sensitivity_score": 0.31368443
+    },
+    "encoder.downsample_convs.1.conv": {
+      "bit": 4,
+      "rank": 76,
+      "sensitivity_score": 0.31243591
+    },
+    "decoder.enc_output.0": {
+      "bit": 6,
+      "rank": 77,
+      "sensitivity_score": 0.31195644
+    },
+    "backbone.res_layers.0.blocks.0.branch2b.conv": {
+      "bit": 4,
+      "rank": 78,
+      "sensitivity_score": 0.30952809
+    },
+    "backbone.res_layers.3.blocks.1.branch2a.conv.0": {
+      "bit": 4,
+      "rank": 79,
+      "sensitivity_score": 0.3073117
+    },
+    "decoder.decoder.layers.1.cross_attn.value_proj": {
+      "bit": 6,
+      "rank": 80,
+      "sensitivity_score": 0.30242089
+    },
+    "decoder.decoder.layers.0.cross_attn.value_proj": {
+      "bit": 6,
+      "rank": 81,
+      "sensitivity_score": 0.29938591
+    },
+    "decoder.input_proj.2.conv": {
+      "bit": 6,
+      "rank": 82,
+      "sensitivity_score": 0.29814468
+    },
+    "backbone.res_layers.0.blocks.1.branch2b.conv": {
+      "bit": 4,
+      "rank": 83,
+      "sensitivity_score": 0.29131237
+    },
+    "encoder.pan_blocks.1.bottlenecks.2.conv1.conv": {
+      "bit": 4,
+      "rank": 84,
+      "sensitivity_score": 0.28647816
+    },
+    "backbone.res_layers.2.blocks.0.branch2a.conv.0": {
+      "bit": 4,
+      "rank": 85,
+      "sensitivity_score": 0.28641497
+    },
+    "encoder.pan_blocks.1.conv1.conv": {
+      "bit": 4,
+      "rank": 86,
+      "sensitivity_score": 0.28600382
+    },
+    "backbone.res_layers.1.blocks.0.branch2a.conv.0": {
+      "bit": 4,
+      "rank": 87,
+      "sensitivity_score": 0.28480434
+    },
+    "encoder.pan_blocks.1.bottlenecks.2.conv2.conv": {
+      "bit": 4,
+      "rank": 88,
+      "sensitivity_score": 0.28265086
+    },
+    "backbone.res_layers.1.blocks.1.branch2a.conv.0": {
+      "bit": 4,
+      "rank": 89,
+      "sensitivity_score": 0.2774141
+    },
+    "encoder.pan_blocks.1.bottlenecks.1.conv2.conv": {
+      "bit": 4,
+      "rank": 90,
+      "sensitivity_score": 0.27576683
+    },
+    "backbone.res_layers.2.blocks.1.branch2a.conv.0": {
+      "bit": 4,
+      "rank": 91,
+      "sensitivity_score": 0.27476177
+    },
+    "backbone.res_layers.0.blocks.1.branch2a.conv.0": {
+      "bit": 4,
+      "rank": 92,
+      "sensitivity_score": 0.27419647
+    },
+    "encoder.pan_blocks.1.bottlenecks.0.conv1.conv": {
+      "bit": 4,
+      "rank": 93,
+      "sensitivity_score": 0.27275049
+    },
+    "encoder.pan_blocks.1.bottlenecks.1.conv1.conv": {
+      "bit": 4,
+      "rank": 94,
+      "sensitivity_score": 0.26516707
+    },
+    "backbone.res_layers.3.blocks.0.branch2a.conv.0": {
+      "bit": 4,
+      "rank": 95,
+      "sensitivity_score": 0.26505232
+    },
+    "encoder.pan_blocks.1.bottlenecks.0.conv2.conv": {
+      "bit": 4,
+      "rank": 96,
+      "sensitivity_score": 0.2630841
+    },
+    "backbone.res_layers.0.blocks.0.short.conv": {
+      "bit": 4,
+      "rank": 97,
+      "sensitivity_score": 0.24438969
+    },
+    "backbone.res_layers.0.blocks.0.branch2a.conv.0": {
+      "bit": 4,
+      "rank": 98,
+      "sensitivity_score": 0.24287213
+    },
+    "backbone.conv1.conv1_3.conv.0": {
+      "bit": 4,
+      "rank": 99,
+      "sensitivity_score": 0.21409517
+    },
+    "decoder.enc_bbox_head.layers.0": {
+      "bit": 6,
+      "rank": 100,
+      "sensitivity_score": 0.21000587
+    },
+    "encoder.encoder.0.layers.0.linear1": {
+      "bit": 4,
+      "rank": 101,
+      "sensitivity_score": 0.19769698
+    },
+    "backbone.conv1.conv1_2.conv.0": {
+      "bit": 4,
+      "rank": 102,
+      "sensitivity_score": 0.19160464
+    },
+    "decoder.enc_bbox_head.layers.1": {
+      "bit": 6,
+      "rank": 103,
+      "sensitivity_score": 0.14332658
+    },
+    "decoder.enc_score_head": {
+      "bit": 6,
+      "rank": 104,
+      "sensitivity_score": 0.06324228
+    }
+  }
+}

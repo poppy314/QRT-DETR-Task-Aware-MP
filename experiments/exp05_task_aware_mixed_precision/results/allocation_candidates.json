@@ -1,0 +1,2155 @@
+{
+  "experiment": "exp05_task_aware_mixed_precision",
+  "stage": "allocation_candidate_generation",
+  "analysis_only": true,
+  "sources": {
+    "task_score_csv": "experiments/exp04_task_aware_sensitivity/results/analysis_v5/task_coupled_query_score.csv",
+    "module_mapping_json": "experiments/exp04_task_aware_sensitivity/results/module_mapping.json"
+  },
+  "included_module_groups": 8,
+  "excluded_module_groups": [
+    {
+      "module_name": "decoder.dec_score_head",
+      "reason": "Inactive/preserved classification head is invalid for allocation ranking."
+    }
+  ],
+  "average_bit_formula": "sum(assigned_bit * parameter_count) / sum(parameter_count)",
+  "strategies": [
+    {
+      "strategy_id": "A",
+      "name": "conservative",
+      "description": "Protect all decoder layers and the bbox head with INT8; keep backbone and encoder groups at the INT6 baseline.",
+      "estimated_average_bit": 6.283208352577535,
+      "average_bit_weighting": "quantized_parameter_count",
+      "total_quantized_parameter_count": 18299884,
+      "total_quantized_layers": 87,
+      "bit_parameter_totals": {
+        "INT8": 2591340,
+        "INT6": 15708544,
+        "INT4": 0
+      },
+      "bit_layer_totals": {
+        "INT8": 27,
+        "INT6": 60,
+        "INT4": 0
+      },
+      "modules": [
+        {
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0,
+          "assigned_bit": 8,
+          "number_of_quant_layers": 9,
+          "parameter_count": 397836,
+          "quantized_layer_names": [
+            "decoder.dec_bbox_head.0.layers.0",
+            "decoder.dec_bbox_head.0.layers.1",
+            "decoder.dec_bbox_head.0.layers.2",
+            "decoder.dec_bbox_head.1.layers.0",
+            "decoder.dec_bbox_head.1.layers.1",
+            "decoder.dec_bbox_head.1.layers.2",
+            "decoder.dec_bbox_head.2.layers.0",
+            "decoder.dec_bbox_head.2.layers.1",
+            "decoder.dec_bbox_head.2.layers.2"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75,
+          "assigned_bit": 8,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.1.cross_attn.attention_weights",
+            "decoder.decoder.layers.1.cross_attn.output_proj",
+            "decoder.decoder.layers.1.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.1.cross_attn.value_proj",
+            "decoder.decoder.layers.1.linear1",
+            "decoder.decoder.layers.1.linear2"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666,
+          "assigned_bit": 8,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.0.cross_attn.attention_weights",
+            "decoder.decoder.layers.0.cross_attn.output_proj",
+            "decoder.decoder.layers.0.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.0.cross_attn.value_proj",
+            "decoder.decoder.layers.0.linear1",
+            "decoder.decoder.layers.0.linear2"
+          ]
+        },
+        {
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 5,
+          "parameter_count": 2098432,
+          "quantized_layer_names": [
+            "backbone.res_layers.2.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.2.blocks.0.branch2b.conv",
+            "backbone.res_layers.2.blocks.0.short.conv.conv",
+            "backbone.res_layers.2.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.2.blocks.1.branch2b.conv"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335,
+          "assigned_bit": 8,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.2.cross_attn.attention_weights",
+            "decoder.decoder.layers.2.cross_attn.output_proj",
+            "decoder.decoder.layers.2.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.2.cross_attn.value_proj",
+            "decoder.decoder.layers.2.linear1",
+            "decoder.decoder.layers.2.linear2"
+          ]
+        },
+        {
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 5,
+          "parameter_count": 8391168,
+          "quantized_layer_names": [
+            "backbone.res_layers.3.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.3.blocks.0.branch2b.conv",
+            "backbone.res_layers.3.blocks.0.short.conv.conv",
+            "backbone.res_layers.3.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.3.blocks.1.branch2b.conv"
+          ]
+        },
+        {
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 45,
+          "parameter_count": 4694016,
+          "quantized_layer_names": [
+            "encoder.downsample_convs.0.conv",
+            "encoder.downsample_convs.1.conv",
+            "encoder.encoder.0.layers.0.linear1",
+            "encoder.encoder.0.layers.0.linear2",
+            "encoder.fpn_blocks.0.bottlenecks.0.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.0.conv2.conv",
+            "encoder.fpn_blocks.0.bottlenecks.1.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.1.conv2.conv",
+            "encoder.fpn_blocks.0.bottlenecks.2.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.2.conv2.conv",
+            "encoder.fpn_blocks.0.conv1.conv",
+            "encoder.fpn_blocks.0.conv2.conv",
+            "encoder.fpn_blocks.0.conv3.conv",
+            "encoder.fpn_blocks.1.bottlenecks.0.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.0.conv2.conv",
+            "encoder.fpn_blocks.1.bottlenecks.1.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.1.conv2.conv",
+            "encoder.fpn_blocks.1.bottlenecks.2.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.2.conv2.conv",
+            "encoder.fpn_blocks.1.conv1.conv",
+            "encoder.fpn_blocks.1.conv2.conv",
+            "encoder.fpn_blocks.1.conv3.conv",
+            "encoder.input_proj.0.0",
+            "encoder.input_proj.1.0",
+            "encoder.input_proj.2.0",
+            "encoder.lateral_convs.0.conv",
+            "encoder.lateral_convs.1.conv",
+            "encoder.pan_blocks.0.bottlenecks.0.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.0.conv2.conv",
+            "encoder.pan_blocks.0.bottlenecks.1.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.1.conv2.conv",
+            "encoder.pan_blocks.0.bottlenecks.2.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.2.conv2.conv",
+            "encoder.pan_blocks.0.conv1.conv",
+            "encoder.pan_blocks.0.conv2.conv",
+            "encoder.pan_blocks.0.conv3.conv",
+            "encoder.pan_blocks.1.bottlenecks.0.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.0.conv2.conv",
+            "encoder.pan_blocks.1.bottlenecks.1.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.1.conv2.conv",
+            "encoder.pan_blocks.1.bottlenecks.2.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.2.conv2.conv",
+            "encoder.pan_blocks.1.conv1.conv",
+            "encoder.pan_blocks.1.conv2.conv",
+            "encoder.pan_blocks.1.conv3.conv"
+          ]
+        },
+        {
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 5,
+          "parameter_count": 524928,
+          "quantized_layer_names": [
+            "backbone.res_layers.1.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.1.blocks.0.branch2b.conv",
+            "backbone.res_layers.1.blocks.0.short.conv.conv",
+            "backbone.res_layers.1.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.1.blocks.1.branch2b.conv"
+          ]
+        }
+      ],
+      "layers": {
+        "decoder.dec_bbox_head.0.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.0.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.0.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.decoder.layers.1.cross_attn.attention_weights": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.output_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.sampling_offsets": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.value_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.linear1": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.linear2": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.0.cross_attn.attention_weights": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.output_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.sampling_offsets": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.value_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.linear1": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.linear2": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "backbone.res_layers.2.blocks.0.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.0.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.0.short.conv.conv": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.1.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.1.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "decoder.decoder.layers.2.cross_attn.attention_weights": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.output_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.sampling_offsets": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.value_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.linear1": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.linear2": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "backbone.res_layers.3.blocks.0.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.0.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.0.short.conv.conv": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.1.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.1.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "encoder.downsample_convs.0.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.downsample_convs.1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.encoder.0.layers.0.linear1": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.encoder.0.layers.0.linear2": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.0.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.0.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.1.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.1.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.2.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.2.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv3.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.0.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.0.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.1.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.1.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.2.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.2.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv3.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.0.0": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.1.0": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.2.0": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.lateral_convs.0.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.lateral_convs.1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.0.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.0.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.1.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.1.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.2.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.2.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv3.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.0.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.0.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.1.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.1.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.2.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.2.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv1.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv2.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv3.conv": {
+          "bit": 6,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "backbone.res_layers.1.blocks.0.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.0.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.0.short.conv.conv": {
+          "bit": 6,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.1.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.1.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        }
+      }
+    },
+    {
+      "strategy_id": "B",
+      "name": "balanced",
+      "description": "Assign INT8 to v5 ranks 1-3, INT6 to ranks 4-6, and INT4 to ranks 7-8.",
+      "estimated_average_bit": 5.632918766042452,
+      "average_bit_weighting": "quantized_parameter_count",
+      "total_quantized_parameter_count": 18299884,
+      "total_quantized_layers": 87,
+      "bit_parameter_totals": {
+        "INT8": 1860172,
+        "INT6": 11220768,
+        "INT4": 5218944
+      },
+      "bit_layer_totals": {
+        "INT8": 21,
+        "INT6": 16,
+        "INT4": 50
+      },
+      "modules": [
+        {
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0,
+          "assigned_bit": 8,
+          "number_of_quant_layers": 9,
+          "parameter_count": 397836,
+          "quantized_layer_names": [
+            "decoder.dec_bbox_head.0.layers.0",
+            "decoder.dec_bbox_head.0.layers.1",
+            "decoder.dec_bbox_head.0.layers.2",
+            "decoder.dec_bbox_head.1.layers.0",
+            "decoder.dec_bbox_head.1.layers.1",
+            "decoder.dec_bbox_head.1.layers.2",
+            "decoder.dec_bbox_head.2.layers.0",
+            "decoder.dec_bbox_head.2.layers.1",
+            "decoder.dec_bbox_head.2.layers.2"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75,
+          "assigned_bit": 8,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.1.cross_attn.attention_weights",
+            "decoder.decoder.layers.1.cross_attn.output_proj",
+            "decoder.decoder.layers.1.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.1.cross_attn.value_proj",
+            "decoder.decoder.layers.1.linear1",
+            "decoder.decoder.layers.1.linear2"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666,
+          "assigned_bit": 8,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.0.cross_attn.attention_weights",
+            "decoder.decoder.layers.0.cross_attn.output_proj",
+            "decoder.decoder.layers.0.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.0.cross_attn.value_proj",
+            "decoder.decoder.layers.0.linear1",
+            "decoder.decoder.layers.0.linear2"
+          ]
+        },
+        {
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 5,
+          "parameter_count": 2098432,
+          "quantized_layer_names": [
+            "backbone.res_layers.2.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.2.blocks.0.branch2b.conv",
+            "backbone.res_layers.2.blocks.0.short.conv.conv",
+            "backbone.res_layers.2.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.2.blocks.1.branch2b.conv"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.2.cross_attn.attention_weights",
+            "decoder.decoder.layers.2.cross_attn.output_proj",
+            "decoder.decoder.layers.2.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.2.cross_attn.value_proj",
+            "decoder.decoder.layers.2.linear1",
+            "decoder.decoder.layers.2.linear2"
+          ]
+        },
+        {
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 5,
+          "parameter_count": 8391168,
+          "quantized_layer_names": [
+            "backbone.res_layers.3.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.3.blocks.0.branch2b.conv",
+            "backbone.res_layers.3.blocks.0.short.conv.conv",
+            "backbone.res_layers.3.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.3.blocks.1.branch2b.conv"
+          ]
+        },
+        {
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666,
+          "assigned_bit": 4,
+          "number_of_quant_layers": 45,
+          "parameter_count": 4694016,
+          "quantized_layer_names": [
+            "encoder.downsample_convs.0.conv",
+            "encoder.downsample_convs.1.conv",
+            "encoder.encoder.0.layers.0.linear1",
+            "encoder.encoder.0.layers.0.linear2",
+            "encoder.fpn_blocks.0.bottlenecks.0.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.0.conv2.conv",
+            "encoder.fpn_blocks.0.bottlenecks.1.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.1.conv2.conv",
+            "encoder.fpn_blocks.0.bottlenecks.2.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.2.conv2.conv",
+            "encoder.fpn_blocks.0.conv1.conv",
+            "encoder.fpn_blocks.0.conv2.conv",
+            "encoder.fpn_blocks.0.conv3.conv",
+            "encoder.fpn_blocks.1.bottlenecks.0.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.0.conv2.conv",
+            "encoder.fpn_blocks.1.bottlenecks.1.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.1.conv2.conv",
+            "encoder.fpn_blocks.1.bottlenecks.2.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.2.conv2.conv",
+            "encoder.fpn_blocks.1.conv1.conv",
+            "encoder.fpn_blocks.1.conv2.conv",
+            "encoder.fpn_blocks.1.conv3.conv",
+            "encoder.input_proj.0.0",
+            "encoder.input_proj.1.0",
+            "encoder.input_proj.2.0",
+            "encoder.lateral_convs.0.conv",
+            "encoder.lateral_convs.1.conv",
+            "encoder.pan_blocks.0.bottlenecks.0.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.0.conv2.conv",
+            "encoder.pan_blocks.0.bottlenecks.1.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.1.conv2.conv",
+            "encoder.pan_blocks.0.bottlenecks.2.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.2.conv2.conv",
+            "encoder.pan_blocks.0.conv1.conv",
+            "encoder.pan_blocks.0.conv2.conv",
+            "encoder.pan_blocks.0.conv3.conv",
+            "encoder.pan_blocks.1.bottlenecks.0.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.0.conv2.conv",
+            "encoder.pan_blocks.1.bottlenecks.1.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.1.conv2.conv",
+            "encoder.pan_blocks.1.bottlenecks.2.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.2.conv2.conv",
+            "encoder.pan_blocks.1.conv1.conv",
+            "encoder.pan_blocks.1.conv2.conv",
+            "encoder.pan_blocks.1.conv3.conv"
+          ]
+        },
+        {
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0,
+          "assigned_bit": 4,
+          "number_of_quant_layers": 5,
+          "parameter_count": 524928,
+          "quantized_layer_names": [
+            "backbone.res_layers.1.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.1.blocks.0.branch2b.conv",
+            "backbone.res_layers.1.blocks.0.short.conv.conv",
+            "backbone.res_layers.1.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.1.blocks.1.branch2b.conv"
+          ]
+        }
+      ],
+      "layers": {
+        "decoder.dec_bbox_head.0.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.0.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.0.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.decoder.layers.1.cross_attn.attention_weights": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.output_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.sampling_offsets": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.value_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.linear1": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.linear2": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.0.cross_attn.attention_weights": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.output_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.sampling_offsets": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.value_proj": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.linear1": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.linear2": {
+          "bit": 8,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "backbone.res_layers.2.blocks.0.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.0.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.0.short.conv.conv": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.1.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.1.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "decoder.decoder.layers.2.cross_attn.attention_weights": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.output_proj": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.sampling_offsets": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.value_proj": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.linear1": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.linear2": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "backbone.res_layers.3.blocks.0.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.0.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.0.short.conv.conv": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.1.branch2a.conv.0": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.1.branch2b.conv": {
+          "bit": 6,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "encoder.downsample_convs.0.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.downsample_convs.1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.encoder.0.layers.0.linear1": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.encoder.0.layers.0.linear2": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.2.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.2.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv3.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.2.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.2.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv3.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.0.0": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.1.0": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.2.0": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.lateral_convs.0.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.lateral_convs.1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.2.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.2.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv3.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.2.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.2.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv3.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "backbone.res_layers.1.blocks.0.branch2a.conv.0": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.0.branch2b.conv": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.0.short.conv.conv": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.1.branch2a.conv.0": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.1.branch2b.conv": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        }
+      }
+    },
+    {
+      "strategy_id": "C",
+      "name": "aggressive",
+      "description": "Protect the bbox head with INT8 and decoder layers with INT6; lower all mapped backbone and encoder groups to INT4.",
+      "estimated_average_bit": 4.32668797244835,
+      "average_bit_weighting": "quantized_parameter_count",
+      "total_quantized_parameter_count": 18299884,
+      "total_quantized_layers": 87,
+      "bit_parameter_totals": {
+        "INT8": 397836,
+        "INT6": 2193504,
+        "INT4": 15708544
+      },
+      "bit_layer_totals": {
+        "INT8": 9,
+        "INT6": 18,
+        "INT4": 60
+      },
+      "modules": [
+        {
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0,
+          "assigned_bit": 8,
+          "number_of_quant_layers": 9,
+          "parameter_count": 397836,
+          "quantized_layer_names": [
+            "decoder.dec_bbox_head.0.layers.0",
+            "decoder.dec_bbox_head.0.layers.1",
+            "decoder.dec_bbox_head.0.layers.2",
+            "decoder.dec_bbox_head.1.layers.0",
+            "decoder.dec_bbox_head.1.layers.1",
+            "decoder.dec_bbox_head.1.layers.2",
+            "decoder.dec_bbox_head.2.layers.0",
+            "decoder.dec_bbox_head.2.layers.1",
+            "decoder.dec_bbox_head.2.layers.2"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.1.cross_attn.attention_weights",
+            "decoder.decoder.layers.1.cross_attn.output_proj",
+            "decoder.decoder.layers.1.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.1.cross_attn.value_proj",
+            "decoder.decoder.layers.1.linear1",
+            "decoder.decoder.layers.1.linear2"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.0.cross_attn.attention_weights",
+            "decoder.decoder.layers.0.cross_attn.output_proj",
+            "decoder.decoder.layers.0.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.0.cross_attn.value_proj",
+            "decoder.decoder.layers.0.linear1",
+            "decoder.decoder.layers.0.linear2"
+          ]
+        },
+        {
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5,
+          "assigned_bit": 4,
+          "number_of_quant_layers": 5,
+          "parameter_count": 2098432,
+          "quantized_layer_names": [
+            "backbone.res_layers.2.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.2.blocks.0.branch2b.conv",
+            "backbone.res_layers.2.blocks.0.short.conv.conv",
+            "backbone.res_layers.2.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.2.blocks.1.branch2b.conv"
+          ]
+        },
+        {
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335,
+          "assigned_bit": 6,
+          "number_of_quant_layers": 6,
+          "parameter_count": 731168,
+          "quantized_layer_names": [
+            "decoder.decoder.layers.2.cross_attn.attention_weights",
+            "decoder.decoder.layers.2.cross_attn.output_proj",
+            "decoder.decoder.layers.2.cross_attn.sampling_offsets",
+            "decoder.decoder.layers.2.cross_attn.value_proj",
+            "decoder.decoder.layers.2.linear1",
+            "decoder.decoder.layers.2.linear2"
+          ]
+        },
+        {
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333,
+          "assigned_bit": 4,
+          "number_of_quant_layers": 5,
+          "parameter_count": 8391168,
+          "quantized_layer_names": [
+            "backbone.res_layers.3.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.3.blocks.0.branch2b.conv",
+            "backbone.res_layers.3.blocks.0.short.conv.conv",
+            "backbone.res_layers.3.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.3.blocks.1.branch2b.conv"
+          ]
+        },
+        {
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666,
+          "assigned_bit": 4,
+          "number_of_quant_layers": 45,
+          "parameter_count": 4694016,
+          "quantized_layer_names": [
+            "encoder.downsample_convs.0.conv",
+            "encoder.downsample_convs.1.conv",
+            "encoder.encoder.0.layers.0.linear1",
+            "encoder.encoder.0.layers.0.linear2",
+            "encoder.fpn_blocks.0.bottlenecks.0.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.0.conv2.conv",
+            "encoder.fpn_blocks.0.bottlenecks.1.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.1.conv2.conv",
+            "encoder.fpn_blocks.0.bottlenecks.2.conv1.conv",
+            "encoder.fpn_blocks.0.bottlenecks.2.conv2.conv",
+            "encoder.fpn_blocks.0.conv1.conv",
+            "encoder.fpn_blocks.0.conv2.conv",
+            "encoder.fpn_blocks.0.conv3.conv",
+            "encoder.fpn_blocks.1.bottlenecks.0.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.0.conv2.conv",
+            "encoder.fpn_blocks.1.bottlenecks.1.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.1.conv2.conv",
+            "encoder.fpn_blocks.1.bottlenecks.2.conv1.conv",
+            "encoder.fpn_blocks.1.bottlenecks.2.conv2.conv",
+            "encoder.fpn_blocks.1.conv1.conv",
+            "encoder.fpn_blocks.1.conv2.conv",
+            "encoder.fpn_blocks.1.conv3.conv",
+            "encoder.input_proj.0.0",
+            "encoder.input_proj.1.0",
+            "encoder.input_proj.2.0",
+            "encoder.lateral_convs.0.conv",
+            "encoder.lateral_convs.1.conv",
+            "encoder.pan_blocks.0.bottlenecks.0.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.0.conv2.conv",
+            "encoder.pan_blocks.0.bottlenecks.1.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.1.conv2.conv",
+            "encoder.pan_blocks.0.bottlenecks.2.conv1.conv",
+            "encoder.pan_blocks.0.bottlenecks.2.conv2.conv",
+            "encoder.pan_blocks.0.conv1.conv",
+            "encoder.pan_blocks.0.conv2.conv",
+            "encoder.pan_blocks.0.conv3.conv",
+            "encoder.pan_blocks.1.bottlenecks.0.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.0.conv2.conv",
+            "encoder.pan_blocks.1.bottlenecks.1.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.1.conv2.conv",
+            "encoder.pan_blocks.1.bottlenecks.2.conv1.conv",
+            "encoder.pan_blocks.1.bottlenecks.2.conv2.conv",
+            "encoder.pan_blocks.1.conv1.conv",
+            "encoder.pan_blocks.1.conv2.conv",
+            "encoder.pan_blocks.1.conv3.conv"
+          ]
+        },
+        {
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0,
+          "assigned_bit": 4,
+          "number_of_quant_layers": 5,
+          "parameter_count": 524928,
+          "quantized_layer_names": [
+            "backbone.res_layers.1.blocks.0.branch2a.conv.0",
+            "backbone.res_layers.1.blocks.0.branch2b.conv",
+            "backbone.res_layers.1.blocks.0.short.conv.conv",
+            "backbone.res_layers.1.blocks.1.branch2a.conv.0",
+            "backbone.res_layers.1.blocks.1.branch2b.conv"
+          ]
+        }
+      ],
+      "layers": {
+        "decoder.dec_bbox_head.0.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.0.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.0.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.1.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.0": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.1": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.dec_bbox_head.2.layers.2": {
+          "bit": 8,
+          "module_name": "decoder.dec_bbox_head",
+          "task_rank": 1,
+          "task_score": 1.0
+        },
+        "decoder.decoder.layers.1.cross_attn.attention_weights": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.output_proj": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.sampling_offsets": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.cross_attn.value_proj": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.linear1": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.1.linear2": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.1",
+          "task_rank": 2,
+          "task_score": 0.75
+        },
+        "decoder.decoder.layers.0.cross_attn.attention_weights": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.output_proj": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.sampling_offsets": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.cross_attn.value_proj": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.linear1": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "decoder.decoder.layers.0.linear2": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.0",
+          "task_rank": 3,
+          "task_score": 0.5166666666666666
+        },
+        "backbone.res_layers.2.blocks.0.branch2a.conv.0": {
+          "bit": 4,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.0.branch2b.conv": {
+          "bit": 4,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.0.short.conv.conv": {
+          "bit": 4,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.1.branch2a.conv.0": {
+          "bit": 4,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "backbone.res_layers.2.blocks.1.branch2b.conv": {
+          "bit": 4,
+          "module_name": "backbone.P4",
+          "task_rank": 4,
+          "task_score": 0.5
+        },
+        "decoder.decoder.layers.2.cross_attn.attention_weights": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.output_proj": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.sampling_offsets": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.cross_attn.value_proj": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.linear1": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "decoder.decoder.layers.2.linear2": {
+          "bit": 6,
+          "module_name": "decoder.decoder.layers.2",
+          "task_rank": 5,
+          "task_score": 0.43333333333333335
+        },
+        "backbone.res_layers.3.blocks.0.branch2a.conv.0": {
+          "bit": 4,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.0.branch2b.conv": {
+          "bit": 4,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.0.short.conv.conv": {
+          "bit": 4,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.1.branch2a.conv.0": {
+          "bit": 4,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "backbone.res_layers.3.blocks.1.branch2b.conv": {
+          "bit": 4,
+          "module_name": "backbone.P5",
+          "task_rank": 6,
+          "task_score": 0.3333333333333333
+        },
+        "encoder.downsample_convs.0.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.downsample_convs.1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.encoder.0.layers.0.linear1": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.encoder.0.layers.0.linear2": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.2.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.bottlenecks.2.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.0.conv3.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.2.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.bottlenecks.2.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.fpn_blocks.1.conv3.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.0.0": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.1.0": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.input_proj.2.0": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.lateral_convs.0.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.lateral_convs.1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.2.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.bottlenecks.2.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.0.conv3.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.0.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.0.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.2.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.bottlenecks.2.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv1.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv2.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "encoder.pan_blocks.1.conv3.conv": {
+          "bit": 4,
+          "module_name": "encoder.memory",
+          "task_rank": 7,
+          "task_score": 0.16666666666666666
+        },
+        "backbone.res_layers.1.blocks.0.branch2a.conv.0": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.0.branch2b.conv": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.0.short.conv.conv": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.1.branch2a.conv.0": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        },
+        "backbone.res_layers.1.blocks.1.branch2b.conv": {
+          "bit": 4,
+          "module_name": "backbone.P3",
+          "task_rank": 8,
+          "task_score": 0.0
+        }
+      }
+    }
+  ]
+}

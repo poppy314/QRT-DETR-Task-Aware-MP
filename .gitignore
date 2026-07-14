@@ -36,6 +36,26 @@ events.out.tfevents*
 wandb/
 tensorboard/
 
+# Research runtime artifacts
+cache/
+**/cache/
+**/__pycache__/
+**/results/collection*/fp32_outputs/*.pt
+**/results/collection*/int6_outputs/*.pt
+**/results/fp32_outputs/*.pt
+**/results/int6_outputs/*.pt
+**/eval.pth
+
+# Regenerable experiment outputs
+experiments/exp03_mixed_precision/int6_recon_smoke/
+experiments/exp03_mixed_precision/*.png
+experiments/exp03_mixed_precision/*.pdf
+
+# Local diagnostic scripts excluded from the v1.0 release
+mixed_precision/test_int6_reconstruction_smoke.py
+mixed_precision/test_mixed_calibration.py
+mixed_precision/test_mixed_quant.py
+
 # Local editor/system files
 .idea/
 .vscode/

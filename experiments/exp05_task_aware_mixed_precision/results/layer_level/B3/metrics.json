@@ -1,0 +1,19 @@
+{
+  "strategy_id": "B3",
+  "AP": 0.3871086117917132,
+  "AP50": 0.5399120632955241,
+  "AP75": 0.41950752720696904,
+  "Average Bit": 5.3664663469605545,
+  "baseline_AP": 0.344633,
+  "baseline_average_bit": 6.0,
+  "AP_drop": -0.042475611791713164,
+  "bit_reduction": 0.6335336530394455,
+  "module_strategy_B_AP": 0.29632750453322176,
+  "module_strategy_B_average_bit": 5.647758505547315,
+  "AP_improvement_over_module_strategy_B": 0.09078110725849142,
+  "B2_AP": 0.4148962686605678,
+  "B2_average_bit": 5.932124675315959,
+  "AP_difference_vs_B2": -0.027787656868854593,
+  "bit_reduction_vs_B2": 0.5656583283554042,
+  "runtime_seconds": 458.61659049987793
+}

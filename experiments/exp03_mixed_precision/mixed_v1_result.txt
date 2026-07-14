@@ -1,0 +1,19 @@
+Model:
+Mixed Precision v1
+
+Allocation:
+INT8=10
+INT6=42
+INT4=54
+
+Average Bit:
+5.1538
+
+COCO metrics:
+
+AP: 0.041794
+AP50: 0.060229
+AP75: 0.044261
+APS: 0.027726
+APM: 0.058573
+APL: 0.064244

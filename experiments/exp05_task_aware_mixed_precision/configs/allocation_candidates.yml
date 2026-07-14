@@ -1,0 +1,24 @@
+experiment: exp05_task_aware_mixed_precision
+stage: allocation_candidate_generation
+score_source: experiments/exp04_task_aware_sensitivity/results/analysis_v5/task_coupled_query_score.csv
+mapping_source: experiments/exp04_task_aware_sensitivity/results/module_mapping.json
+output: experiments/exp05_task_aware_mixed_precision/results/allocation_candidates.json
+average_bit_weighting: quantized_parameter_count
+included_module_groups: 8
+excluded_module_groups:
+  - decoder.dec_score_head
+supported_bits:
+  - 4
+  - 6
+  - 8
+strategies:
+  A:
+    name: conservative
+    rule: decoder layers and bbox head use INT8; backbone and encoder use INT6
+  B:
+    name: balanced
+    rule: v5 ranks 1-3 use INT8, ranks 4-6 use INT6, ranks 7-8 use INT4
+  C:
+    name: aggressive
+    rule: bbox head uses INT8, decoder layers use INT6, backbone and encoder use INT4
+

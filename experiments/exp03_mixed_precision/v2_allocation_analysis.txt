@@ -1,0 +1,44 @@
+Mixed Precision v2 Allocation Analysis
+
+Strategy:
+Module-Protected Sensitivity Allocation
+
+Source:
+experiments/exp02_sensitivity/layer_rank_calib32.csv
+
+Total layers:
+104
+
+Bit summary:
+INT8 layers: 10
+INT6 layers: 49
+INT4 layers: 45
+Average Bit: 5.3269
+
+Module allocation summary:
+
+backbone:
+ INT8: 0
+ INT6: 1
+ INT4: 21
+
+encoder:
+ INT8: 0
+ INT6: 21
+ INT4: 24
+
+decoder:
+ INT8: 6
+ INT6: 21
+ INT4: 0
+
+bbox_head:
+ INT8: 4
+ INT6: 5
+ INT4: 0
+
+score_head:
+ INT8: 0
+ INT6: 1
+ INT4: 0
+

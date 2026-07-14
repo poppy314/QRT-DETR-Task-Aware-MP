@@ -1,0 +1,8 @@
+method,average_bit,AP,AP50,AP75,notes
+INT6 PTQ,6.000000,0.344633,0.552506,0.356153,"Calibrated INT6 PTQ baseline; no reconstruction"
+INT6 Reconstruction,6.000000,0.429043,0.604745,0.464640,"INT6 baseline with existing two-stage 20000-iteration reconstruction"
+Exp03 best v4_85 Reconstruction,5.903800,0.400834,0.559047,0.436088,"Best Exp03 naive mixed-precision result; reconstruction enabled"
+Module Strategy B,5.647759,0.296328,0.420151,0.319886,"Coarse module allocation; entire encoder.memory and P3 groups lowered to INT4"
+B2,5.932125,0.414896,0.575737,0.449107,"Leaf-level PTQ; 21 INT8, 83 INT6, 2 INT4; no reconstruction"
+B3,5.366466,0.387109,0.539912,0.419508,"Leaf-level PTQ; 21 INT8, 69 INT6, 16 INT4; no reconstruction"
+B3 + Reconstruction,5.366466,0.426982,0.590016,0.464434,"Final Exp05 result; B3 allocation with existing two-stage 20000-iteration reconstruction"
